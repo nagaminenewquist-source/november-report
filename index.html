@@ -143,8 +143,17 @@ li + li { margin-top: .3rem; }
   font-weight: 575;
   white-space: nowrap;
 }
-.chapters a { color: var(--muted); }
+.chapters a { position: relative; color: var(--muted); }
+.chapters a::after {
+  content: "";
+  position: absolute;
+  inset: auto .55rem 0;
+  height: 2px;
+  background: var(--accent);
+  scale: 0 1;
+}
 .chapters a[aria-current] { background: var(--panel); color: var(--ink); font-weight: 725; }
+.chapters a[aria-current]::after { scale: 1 1; }
 .archive-link { justify-self: end; padding-inline-end: 0; color: var(--accent); }
 @media (hover: hover) {
   .chapters a:hover { background: var(--panel); color: var(--ink); }
@@ -364,13 +373,51 @@ section[id] {
 }
 .media-card img { width: 100%; border-radius: .7rem; object-fit: contain; }
 .media-caption { min-width: 0; }
-.preview-image { display: block; border-radius: .7rem; }
+.preview-image { display: block; border-radius: .7rem; cursor: pointer; }
 .preview-image span {
   display: flex;
   align-items: center;
   min-height: 44px;
   color: var(--accent);
   font-size: .875rem;
+}
+.preview-image strong { font-weight: inherit; }
+.preview-image i { margin-inline-start: .35rem; font-style: normal; }
+.preview-image:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .25em; }
+.report-viewer {
+  width: min(96vw, 94rem);
+  height: 92dvh;
+  max-width: none;
+  max-height: none;
+  padding: clamp(.4rem, 1.2vw, 1rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--page);
+}
+.report-viewer::backdrop { background: rgb(0 0 0 / 72%); }
+.report-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.report-frame { width: 100%; height: 100%; min-width: 0; min-height: 0; border: 1px solid var(--line); }
+.report-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .55rem; }
+.report-actions a, .report-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font: inherit;
+}
+.report-actions a { text-decoration: underline; text-underline-offset: .22em; }
+.report-actions button { padding-inline: .75rem; border: 1px solid var(--line); background: var(--page); cursor: pointer; }
+.report-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html:has(.report-viewer[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapters a { transition: background-color 140ms ease-out, color 140ms ease-out; }
+  .chapters a::after { transition: scale 160ms ease-out; }
+  .preview-image i { transition: translate 150ms ease-out; }
+  .preview-image:is(:hover, :focus-visible) i { translate: .18rem 0; }
+  .report-viewer[open] { animation: preview-in 180ms ease-out; }
+  @keyframes preview-in { from { opacity: 0; scale: .99; } }
 }
 .mini { gap: .6rem; margin-top: 1.05rem; }
 .mini > div { padding-top: .55rem; border-top: 1px solid var(--line); }
@@ -437,7 +484,7 @@ section[id] {
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .topbar { position: static; }
   .topbar-inner { display: block; padding-inline: 0; }
-  .chapters, .archive-link, .skip-link { display: none; }
+  .chapters, .archive-link, .skip-link, .report-viewer { display: none; }
   main { padding-inline: 0; }
   .hero, section[id] { padding-block: 1.55rem; }
   .hero h1 { font-size: 2.75rem; }
@@ -492,7 +539,7 @@ section[id] {
   </section>
 
   <section id="projects"><div class="section-head"><div><div class="section-index">BUSINESS ENABLEMENT</div><h2>跨部门业务赋能与企划支持</h2></div><p>本月支持面料部与经营管理部、商品计划部两条业务线：一份面向 27AW 企划的面料策略，一项面向订货会的换装技术验证。</p></div>
-    <article class="media-card"><figure><a class="preview-image" href="assets/fabric.jpg" target="_blank" rel="noopener"><img src="assets/fabric.jpg" alt="《27 秋冬面料策略》报告封面：做深什么、扩什么、砍什么；本季 SKC 2,135 → 27AW 建议 1,976，机会面料 59 / 汰换面料 50，5.0 万条消费者评价"><span>查看大图 ↗</span></a></figure><div class="media-caption"><h3>《27 秋冬面料策略报告》：做深什么、扩什么、砍什么</h3><p>面向面料部输出，聚焦机会点挖掘与汰换建议。以 26 秋冬售罄与产出为底，叠加 27-28AW 面料趋势、原料行情、淘系竞品数据与消费者评价，覆盖中 / 幼 / 婴童 12 个品类，并补充渠道人群、温度带、场景冠军面料与四季策略。报告获得业务部门高度认可与正向反馈。</p><div class="mini"><div><b>12</b><span>个品类（中 / 幼 / 婴童）</span></div><div><b>491</b><span>种面料纳入分析</span></div><div><b>18 / 6</b><span>直接放大 / 先迭代面料</span></div><div><b>19 份</b><span>27-28AW 趋势报告</span></div></div></div></article>
+    <article class="media-card"><figure><a class="preview-image" href="assets/fabric-strategy-original.html" target="_blank" rel="noopener" aria-label="打开 27 秋冬面料策略完整报告"><img src="assets/fabric-original-cover.jpg" width="1440" height="640" alt="《27 秋冬面料策略》封面，做深什么、扩什么、砍什么"><span><strong>查看完整报告</strong><i aria-hidden="true">⤢</i></span></a></figure><div class="media-caption"><h3>《27 秋冬面料策略报告》：做深什么、扩什么、砍什么</h3><p>面向面料部输出，聚焦机会点挖掘与汰换建议。以 26 秋冬售罄与产出为底，叠加 27-28AW 面料趋势、原料行情、淘系竞品数据与消费者评价，覆盖中 / 幼 / 婴童 12 个品类，并补充渠道人群、温度带、场景冠军面料与四季策略。报告获得业务部门高度认可与正向反馈。</p><div class="mini"><div><b>12</b><span>个品类（中 / 幼 / 婴童）</span></div><div><b>491</b><span>种面料纳入分析</span></div><div><b>18 / 6</b><span>直接放大 / 先迭代面料</span></div><div><b>19 份</b><span>27-28AW 趋势报告</span></div></div></div></article>
     <div class="project-grid">
       <article class="project"><div class="no">FABRIC STRATEGY</div><h3>27 秋冬面料策略支持</h3><p>给出品类与材料两个视角的行动方案：做深尼龙羽绒基础盘，扩牛仔、针织裤、马甲三条增长线，收缩跑输品类，面料库“少而深”，原料分段锁价。</p><div class="status">已交付面料部 · 获高度认可</div></article>
       <article class="project"><div class="no">ORDER FAIR</div><h3>订货会换装专项配合</h3><p>协同经营管理部与商品计划部推进订货会换装项目，完成仓位数据清洗及配套说明交付，顺利配合完成前期技术验证。</p><div class="mini"><div><b>496 份</b><span>仓位数据清洗</span></div><div><b>2 个</b><span>协同部门</span></div></div><div class="status">前期技术验证完成</div></article>
@@ -509,6 +556,13 @@ section[id] {
   <section id="next"><div class="section-head"><div><div class="section-index">NEXT MOVES</div><h2>下一阶段重点</h2></div><p>在 11 月内测的基础上，继续提升巴拉视界的商拍质感，把出图质量和版权合规两件事做成闭环。</p></div><div class="roadmap"><div class="roadmap-item"><div class="phase">01 / VISION</div><h3>巴拉视界高精模型迭代</h3><p>推进更高精度虚拟模特的研发与上线，提升商拍质感。</p></div><div class="roadmap-item"><div class="phase">02 / QUALITY</div><h3>出图质量专项闭环</h3><p>完成多版本模型测试与参数调优，解决当前排查出的出图质量问题。</p></div><div class="roadmap-item"><div class="phase">03 / SOURCING</div><h3>供应商比选落地</h3><p>推进版权模特供应商的比质比价与合作敲定，保障平台合规商用。</p></div></div></section>
   <div class="footer"><span>BALABALA / AI创意设计</span><span>NOVEMBER 2026 · INTERNAL REPORT</span></div>
 </main>
+<dialog class="report-viewer" aria-label="27 秋冬面料策略完整报告">
+  <form class="report-actions" method="dialog">
+    <a href="assets/fabric-strategy-original.html" target="_blank" rel="noopener">在新标签页打开 ↗</a>
+    <button autofocus>关闭报告</button>
+  </form>
+  <iframe class="report-frame" title="27 秋冬面料策略原报告"></iframe>
+</dialog>
 <!-- report-nav:start -->
 <style>
 html body .rn-bar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;display:flex;align-items:stretch;height:44px;max-width:calc(100vw - 24px);margin:0;padding:0 4px;background:rgba(17,17,17,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:#f3f2ee;border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;letter-spacing:.08em;-webkit-font-smoothing:antialiased;transition:opacity .3s,transform .3s}
@@ -556,6 +610,50 @@ html body .rn-space{height:84px}
 
     addEventListener('resize', observeChapters);
     observeChapters();
+  </script>
+  <script>
+    const reportLink = document.querySelector('.preview-image');
+    const reportViewer = document.querySelector('.report-viewer');
+    const reportFrame = document.querySelector('.report-frame');
+
+    reportFrame.addEventListener('load', () => {
+      const report = reportFrame.contentDocument;
+      const trendViewer = report?.getElementById('viewer');
+      if (!trendViewer) return;
+
+      // Keep the original source file intact and fit its content to the reader.
+      const mobileLayout = report.createElement('style');
+      mobileLayout.textContent = `
+        @media (max-width: 820px) {
+          .ckpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .ckpis > div { min-width: 0; padding: 14px 8px 14px 0; }
+          .ckpis > div:nth-child(even) { padding-left: 12px; }
+          .ckpis > div:nth-child(odd) { border-left: 0; }
+          .ckpis b { font-size: clamp(22px, 7vw, 30px); }
+          .g2 { grid-template-columns: minmax(0, 1fr); }
+          .thumbs { flex-wrap: wrap; }
+          .lib { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+          .libc { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+        }
+      `;
+      report.head.append(mobileLayout);
+      report.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && trendViewer.hidden) reportViewer.close();
+      }, { capture: true });
+    });
+
+    if (reportViewer.showModal) {
+      reportLink.setAttribute('aria-haspopup', 'dialog');
+      reportLink.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!reportFrame.hasAttribute('src')) reportFrame.src = reportLink.href;
+        reportViewer.showModal();
+        event.preventDefault();
+      });
+      reportViewer.addEventListener('click', event => {
+        if (event.target === reportViewer) reportViewer.close();
+      });
+    }
   </script>
 </body>
 </html>
