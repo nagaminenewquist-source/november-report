@@ -8,21 +8,22 @@
   <style>
 :root {
   color-scheme: light dark;
-  --page: #f9f7fc;
-  --panel: #eae3f0;
-  --ink: #241e2c;
-  --muted: #544a60;
-  --line: #d4c9df;
-  --accent: #623970;
-  --accent-bg: #ede2f1;
-  --success: #265846;
-  --badge-bg: #e1ebe6;
-  --badge-ink: #265846;
-  --art: #211832;
-  --art-line: #796888;
-  --art-heading: #fbf4ff;
-  --art-text: #e2d5ea;
-  --glass: rgb(249 247 252 / 94%);
+  --page: #f4f1ea;
+  --panel: #eee1dc;
+  --ink: #161514;
+  --muted: #3b3936;
+  --line: #d9d4c9;
+  --accent: #a02732;
+  --issue-color: #d23a3a;
+  --accent-bg: #f4e0dc;
+  --success: #385b43;
+  --badge-bg: #f4e0dc;
+  --badge-ink: #852833;
+  --art: #2d181d;
+  --art-line: #80535a;
+  --art-heading: #fff0e5;
+  --art-text: #efd9d4;
+  --glass: rgb(244 241 234 / 94%);
   --gutter: clamp(1.125rem, 5vw, 4rem);
   --measure: 72rem;
   --section-gap: clamp(3rem, 5.4vw, 5rem);
@@ -35,15 +36,15 @@
 
 @media screen and (prefers-color-scheme: dark) {
   :root {
-    --page: #1a1621;
-    --panel: #2b2335;
-    --ink: #f1e9f7;
-    --muted: #dbcee5;
-    --line: #55465f;
-    --accent: #e2b6f2;
-    --accent-bg: #422b4b;
-    --success: #a9ddc7;
-    --glass: rgb(26 22 33 / 94%);
+    --page: #21171b;
+    --panel: #36252b;
+    --ink: #f9ebe4;
+    --muted: #dfc9c6;
+    --line: #694952;
+    --accent: #ffacb0;
+    --accent-bg: #502831;
+    --success: #acd9b7;
+    --glass: rgb(33 23 27 / 94%);
   }
 }
 @media screen and (prefers-contrast: more) {
@@ -165,6 +166,7 @@ li + li { margin-top: .3rem; }
   font-family: var(--label-font);
   color: var(--accent);
 }
+.eyebrow { border-left: 3px solid var(--issue-color); padding-left: .65rem; }
 .hero h1 {
   margin-block: .9rem 1.3rem;
   font-family: var(--display-font);
